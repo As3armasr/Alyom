@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار اليوم في مصر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma,sans-serif}
+body{background:#f6f6f6;color:#111;padding-bottom:90px}
+header{background:linear-gradient(135deg,#d4af37,#b48c14);padding:14px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.icon-wrap{text-align:center;flex-shrink:0;width:72px;cursor:pointer}
+.icon-circle{width:62px;height:62px;background:#f9e29a;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.flag-svg{width:36px;height:22px;margin:4px auto 0;display:block;border-radius:3px;border:1px solid #ccc}
+.icon-text{font-size:10px;font-weight:900;color:#0a5c36;background:#fff;padding:2px 4px;border-radius:6px;margin-top:3px}
+.head-text{flex:1;padding-top:2px}
+.head-text h1{font-size:24px;font-weight:900;line-height:1.2;color:#000}
+.head-text p{font-size:13px;color:#333;margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:6px;background:#1a7a3a;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;margin-top:8px}
+.dot{width:8px;height:8px;background:#fff;border-radius:50%;display:inline-block}
+.search{margin:12px;background:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.search input{flex:1;border:0;outline:0;font-size:15px;padding:6px}
+.bar{background:#fff;border:2px solid #0a5c36;margin:0 12px 12px;border-radius:14px;padding:12px;text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bar b{color:#0a5c36}
+.appbar{background:#0a5c36;color:#fff;margin:0 12px 12px;border-radius:14px;padding:12px;text-align:center}
+.appbar a{display:inline-block;background:#fff;color:#0a5c36;font-weight:900;padding:8px 16px;border-radius:20px;margin-top:6px;text-decoration:none;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;position:relative;user-select:none;touch-action:pan-y;-webkit-user-select:none}
+.card.dragging{opacity:.6;transform:scale(1.03);border:2px dashed #0a5c36;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.card svg{width:34px;height:34px}
+.badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0}
+.badge.up{background:#0a9d4d}.badge.down{background:#e11d48}.badge.flat{background:#94a3b8}
+.card h3{font-size:15px;margin:6px 0 4px}
+.price{font-size:19px;font-weight:900}
+.up{color:#0a9d4d}.down{color:#e11d48}.flat{color:#666}
+.change{font-size:12px;font-weight:700}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:10px 0;z-index:99}
+nav div{flex:1;text-align:center;font-size:12px;color:#0a5c36;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav svg{width:22px;height:22px}
+.detail,.admin{display:none}
+.detail.active,.admin.active{display:block;position:fixed;inset:0;z-index:200;background:#f6f6f6;overflow:auto;padding:12px 12px 90px}
+.home.hidden{display:none}
+.back{background:#fff;border:1px solid #ddd;padding:10px 14px;border-radius:12px;margin-bottom:12px;width:100%;cursor:pointer}
+.big{background:#fff;border-radius:16px;padding:18px;text-align:center}
+.big .p{font-size:36px;font-weight:900;margin:8px 0}
+table{width:100%;background:#fff;border-radius:16px;overflow:hidden;margin-top:12px;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #eee;font-size:14px;text-align:right}
+.btn{width:100%;background:#25D366;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer}
+.btn2{width:100%;background:#0a5c36;color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:800;margin-top:8px;cursor:pointer}
+.btn-small{background:#0a5c36;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer}
+.btn-del{background:#fee2e2;color:#b91c1c;border:0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}
+.btn-del-x{background:#fee2e2;color:#b91c1c;border:0;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:900;cursor:pointer;flex-shrink:0;line-height:1}
+.btn-add-row{background:#e8f5e9;color:#0a5c36;border:1px dashed #0a5c36;padding:10px;border-radius:10px;width:100%;font-weight:800;cursor:pointer;margin-top:8px}
+.admin-box{background:#fff;border-radius:16px;padding:16px}
+.admin-box input,.admin-box select{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+.admin-box label{font-size:13px;font-weight:700}
+.admin-item{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
+.admin-cat{border:2px solid #0a5c36;border-radius:14px;padding:12px;margin-bottom:14px}
+.admin-cat h3{font-size:16px;color:#0a5c36;margin-bottom:8px}
+.auto-tag{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;margin-right:6px}
+.add-card-box{border:2px dashed #0a5c36;border-radius:14px;padding:12px;margin-bottom:14px;background:#f0fdf4}
+.row-flex{display:flex;gap:8px;align-items:center}
+.row-flex input{flex:1}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="icon-wrap" id="logoSecret">
+<div class="icon-circle"><svg viewBox="0 0 24 24" width="32" height="32"><path d="M12 2 L22 20 H2 Z" fill="#0a5c36"/><path d="M12 7 L17 18 H7 Z" fill="#d4af37"/></svg></div>
+<svg class="flag-svg" viewBox="0 0 30 20"><rect width="30" height="6.6" fill="#CE1126"/><rect y="6.6" width="30" height="6.8" fill="#fff"/><rect y="13.4" width="30" height="6.6" fill="#000"/><circle cx="15" cy="10" r="2.5" fill="#d4af37"/></svg>
+<div class="icon-text">أسعار مصر</div>
+</div>
+<div class="head-text"><h1>أسعار اليوم<br>في مصر</h1><p id="todayDate">...</p><span class="live"><span class="dot"></span> مباشر - آخر تحديث <span id="updateTime">...</span></span></div>
+</div>
+</header>
+<div id="home">
+<div class="search"><span>🔍</span><input id="searchInput" placeholder="ابحث عن سعر الدهب، الدولار، الفراخ..." oninput="doSearch(this.value)"></div>
+<div class="bar"><svg class="flag-svg" style="width:26px;height:16px;margin:0" viewBox="0 0 30 20"><rect width="30" height="6.6" fill="#CE1126"/><rect y="6.6" width="30" height="6.8" fill="#fff"/><rect y="13.4" width="30" height="6.6" fill="#000"/><circle cx="15" cy="10" r="2.5" fill="#d4af37"/></svg> أسعار اليوم في مصر - <b>كل الأسعار محدثة اليوم</b></div>
+<div class="appbar">تابع الأسعار من التطبيق<br><a href="#" onclick="downloadApp();return false;">حمل التطبيق</a></div>
+<div class="grid" id="cardsGrid"></div>
+<p style="text-align:center;color:#777;font-size:12px;margin:12px">الأسعار استرشادية وقد تختلف من مكان لمكان</p>
+</div>
+<div id="detail" class="detail">
+<button class="back" onclick="goHome()">رجوع للرئيسية</button>
+<div class="big"><h2 id="dTitle"></h2><div class="p" id="dPrice"></div><div id="dChange"></div><div id="dYesterday" style="font-size:12px;color:#666"></div></div>
+<table id="dTable"></table>
+<button class="btn" onclick="shareWhats()">مشاركة على واتساب</button>
+<button class="btn2" onclick="showMsg()">تنبيه عند تغير السعر</button>
+<p id="msg" style="display:none;text-align:center;color:#0a5c36;font-weight:700;margin-top:10px">تم تفعيل التنبيه لهذا السعر</p>
+</div>
+<div id="admin" class="admin">
+<button class="back" onclick="goHome()">رجوع للرئيسية</button>
+<div class="admin-box" id="loginBox">
+<h2 style="text-align:center">لوحة تحكم الأدمن</h2>
+<label>كلمة السر</label>
+<input type="password" id="pass" placeholder="اكتب كلمة السر">
+<button class="btn2" onclick="login()">دخول</button>
+</div>
+<div class="admin-box" id="panel" style="display:none">
+<h3>تعديل الأسعار</h3>
+<p style="font-size:13px;color:#666" id="autoStatus">الدهب والدولار بيتملوا أوتوماتيك. تقدر تكتب رقم واحد زي 25 أو نطاق زي 22-25. لو سبت الخانة فاضية هنسيب سعر امبارح.</p>
+<div class="add-card-box">
+<h3 style="color:#0a5c36">+ إضافة كارت جديد</h3>
+<label>اسم الكارت - مثال: اللحوم</label>
+<input type="text" id="newCardTitle" placeholder="مثال: اللحوم">
+<label>الوحدة</label>
+<select id="newCardUnit"><option value="جنيه">جنيه</option><option value="جنيه / كيلو">جنيه / كيلو</option><option value="جنيه / طن">جنيه / طن</option><option value="جنيه / لتر">جنيه / لتر</option></select>
+<label>السعر الرئيسي - مثال: 350 أو 350-400</label>
+<input type="text" id="newCardPrice" placeholder="350 أو 350-400">
+<label>أول صنف جوه الكارت - اختياري</label>
+<input type="text" id="newCardRowName" placeholder="مثال: لحمة بلدي">
+<input type="text" id="newCardRowPrice" placeholder="سعر الصنف - مثال: 350-400">
+<button class="btn-small" onclick="addNewCard()" style="width:100%;padding:12px;margin-top:6px">إضافة الكارت</button>
+</div>
+<div id="fields" style="margin-top:12px"></div>
+<button class="btn2" onclick="savePrices()">حفظ كل الأسعار</button>
+<p id="saveStatus" style="text-align:center;font-size:13px;color:#0a5c36;margin-top:8px"></p>
+</div>
+</div>
+<nav><div onclick="goHome()"><svg viewBox="0 0 24 24" fill="#0a5c36"><path d="M12 3 L22 12 H19 V21 H5 V12 H2 Z"/></svg>الرئيسية</div><div onclick="openItem('gold')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFD700" stroke="#B8860B"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8860B" stroke-dasharray="2 1.5"/></svg>الدهب</div><div onclick="openItem('dollar')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="#0a9d4d"/></svg>العملات</div></nav>
+<script>
+var FIREBASE_URL = "https://se3r-alyom-default-rtdb.firebaseio.com/prices.json";
+var SITE_LINK = "https://as3aralyom.netlify.app";
+var ADMIN_PASS = "As3ar2026@";
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+var savedAll={}; try{savedAll=JSON.parse(localStorage.getItem('allPrices'))||{};}catch(e){savedAll={};}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function parseRange(val){
+  if(val===null||val===undefined||String(val).trim()==='') return null;
+  var s=String(val).trim().replace(/\s*-\s*/g,'-').replace(/،/g,'-');
+  if(s.indexOf('-')!==-1){
+    var parts=s.split('-');
+    var min=parseFloat(parts[0]); var max=parseFloat(parts[1]);
+    if(isNaN(min)||isNaN(max)) return null;
+    return {min:min,max:max,avg:(min+max)/2,text:fmt(min)+' - '+fmt(max)};
+  }
+  var n=parseFloat(s);
+  if(isNaN(n)) return null;
+  return {min:n,max:n,avg:n,text:fmt(n)};
+}
+var DEFAULT_ICON='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="#d4af37"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="900" fill="#0a5c36">جنيه</text></svg>';
+var ICONS={gold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFD700" stroke="#B8860B" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#B8860B" stroke-dasharray="2 1.5"/><text x="12" y="11" text-anchor="middle" font-size="7" font-weight="900" fill="#7a5a00">جنيه</text><text x="12" y="17" text-anchor="middle" font-size="7" font-weight="900" fill="#7a5a00">ذهب</text></svg>',dollar:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="#0a9d4d"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">$</text></svg>',chicken:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#fff" stroke="#ddd"/><circle cx="10" cy="11" r="1" fill="#111"/><path d="M12 3 L14 6 H10 Z" fill="#e11d48"/><path d="M12 20 L16 22 H8 Z" fill="#f59e0b"/></svg>',veg:'<svg viewBox="0 0 24 24"><path d="M5 20 L16 8 L20 4 L22 6 L12 18 Z" fill="#f97316"/><path d="M16 8 L20 3 L21 6 L18 9 Z" fill="#22c55e"/></svg>',goods:'<svg viewBox="0 0 24 24" fill="none" stroke="#0a5c36" stroke-width="2"><path d="M3 5 H5 L7 16 H19 L21 8 H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',fuel:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="11" height="18" rx="2" fill="#e11d48"/><path d="M16 6 H19 V12 H16 Z" fill="#333"/></svg>',iron:'<svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="6" fill="#64748b"/><rect x="7" y="8" width="4" height="7" fill="#334155"/><rect x="13" y="5" width="4" height="10" fill="#334155"/></svg>',eggs:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#fff" stroke="#ddd"/><ellipse cx="10" cy="11" rx="2" ry="3" fill="#fef3c7"/></svg>'};
+var data={
+gold:{title:'الذهب',priceNum:5740,priceStr:'5,740',unit:'جنيه',cls:'up',change:'+25 جنيه (+0.44%)',yesterday:'امبارح كان: 5,715 جنيه',auto:true,search:'الذهب دهب عيار جنيه',rows:[{n:'عيار 24',p:6563,ps:'6,563',c:'+30'},{n:'عيار 21',p:5740,ps:'5,740',c:'+25'},{n:'عيار 18',p:4920,ps:'4,920',c:'+20'},{n:'الجنيه الذهب',p:45920,ps:'45,920',c:'+200'}]},
+dollar:{title:'الدولار والعملات',priceNum:53.88,priceStr:'53.88',unit:'جنيه',cls:'up',change:'+0.15 (+0.28%)',yesterday:'امبارح كان: 53.73 جنيه',auto:true,search:'الدولار العملات دولار يورو ريال درهم',rows:[{n:'الدولار',p:53.88,ps:'53.88',c:'+0.15'},{n:'اليورو',p:57.66,ps:'57.66',c:'+0.20'},{n:'الريال السعودي',p:14.36,ps:'14.36',c:'+0.03'},{n:'الدرهم الإماراتي',p:14.67,ps:'14.67',c:'+0.02'}]},
+chicken:{title:'الدواجن والبيض',priceNum:75,priceStr:'75',unit:'جنيه',cls:'down',change:'-2 جنيه (-2.4%)',yesterday:'امبارح كان: 77 جنيه',auto:false,search:'الدواجن الفراخ البيض بانيه',rows:[{n:'فراخ بيضاء (مستهلك)',p:75,ps:'75',c:'-2'},{n:'بانيه',p:180,ps:'180',c:'-5'},{n:'كرتونة بيض أبيض',p:120,ps:'120',c:'0'}]},
+veg:{title:'الخضروات والفاكهة',priceNum:15,priceStr:'15',unit:'جنيه',cls:'up',change:'+1 جنيه',yesterday:'امبارح كان: 14 جنيه',auto:false,search:'الخضروات الفاكهة طماطم بطاطس بصل خيار',rows:[{n:'طماطم',p:15,ps:'15',c:'+1'},{n:'بطاطس',p:14,ps:'14',c:'0'},{n:'بصل أبيض',p:20,ps:'20',c:'+1'},{n:'خيار',p:25,ps:'25',c:'-2'}]},
+goods:{title:'السلع الأساسية',priceNum:35.12,priceStr:'35.12',unit:'جنيه',cls:'flat',change:'ثابت',yesterday:'امبارح كان: 35.12 جنيه',auto:false,search:'السلع الأساسية أرز سكر زيت دقيق',rows:[{n:'أرز معبأ',p:35.12,ps:'35.12',c:'0'},{n:'سكر معبأ',p:34.26,ps:'34.26',c:'-1'},{n:'زيت عباد الشمس',p:112.37,ps:'112.37',c:'+1'},{n:'دقيق معبأ',p:28.45,ps:'28.45',c:'0'}]},
+fuel:{title:'الوقود',priceNum:24.5,priceStr:'24.50',unit:'جنيه / لتر',cls:'flat',change:'ثابت',yesterday:'امبارح كان: 24.50 جنيه',auto:false,search:'الوقود بنزين سولار',rows:[{n:'بنزين 80',p:22.75,ps:'22.75',c:'ثابت'},{n:'بنزين 92',p:24.5,ps:'24.50',c:'ثابت'},{n:'بنزين 95',p:26.5,ps:'26.50',c:'ثابت'},{n:'سولار',p:22.5,ps:'22.50',c:'ثابت'}]},
+iron:{title:'الحديد والأسمنت',priceNum:42500,priceStr:'42,500',unit:'جنيه / طن',cls:'flat',change:'ثابت',yesterday:'امبارح كان: 42,500 جنيه',auto:false,search:'الحديد الأسمنت',rows:[{n:'حديد عز',p:42500,ps:'42,500',c:'0'},{n:'أسمنت السويس',p:3880,ps:'3,880',c:'0'},{n:'أسمنت النصر',p:3750,ps:'3,750',c:'-20'}]},
+eggs:{title:'البيض',priceNum:120,priceStr:'120',unit:'جنيه',cls:'flat',change:'ثابت',yesterday:'امبارح كان: 120 جنيه',auto:false,search:'البيض بيض',rows:[{n:'بيض أبيض',p:120,ps:'120',c:'0'},{n:'بيض أحمر',p:130,ps:'130',c:'+2'},{n:'بيض بلدي',p:140,ps:'140',c:'0'}]}
+};
+if(savedAll.meta){
+  Object.keys(savedAll.meta).forEach(function(k){
+    if(data[k]){data[k].title=savedAll.meta[k].title; data[k].unit=savedAll.meta[k].unit; data[k].search=savedAll.meta[k].search||data[k].title;}
+    else{data[k]={title:savedAll.meta[k].title,priceNum:0,priceStr:'0',unit:savedAll.meta[k].unit,cls:'flat',change:'ثابت',yesterday:'',auto:false,search:savedAll.meta[k].search||savedAll.meta[k].title,rows:[]};}
+  });
+  Object.keys(savedAll.meta).forEach(function(k){
+    if(savedAll.meta[k].rowNames && data[k]){data[k].rows = savedAll.meta[k].rowNames.map(function(nm,idx){return {n:nm,p:0,ps:'0',c:'0'};});}
+  });
+}
+if(savedAll.main){Object.keys(data).forEach(function(k){if(savedAll.main[k]!==undefined){var r=parseRange(savedAll.main[k]); if(r){data[k].priceNum=r.avg; data[k].priceStr=r.text;}}});}
+if(savedAll.rows){Object.keys(data).forEach(function(k){if(savedAll.rows[k]){data[k].rows.forEach(function(r,i){if(savedAll.rows[k][i]!==undefined){var pr=parseRange(savedAll.rows[k][i]); if(pr){r.p=pr.avg; r.ps=pr.text;}}});}});}
+function priceText(k){var d=data[k]; return (d.priceStr||fmt(d.priceNum))+' '+d.unit;}
+function rowText(r,k){return (r.ps||fmt(r.p))+' '+data[k].unit;}
+function changeCls(c){if(!c||c==='0'||c==='ثابت')return 'flat';if(String(c).trim().startsWith('-'))return 'down';return 'up';}
+function changeIcon(c){var cl=changeCls(c);return cl==='up'?'▲ ':cl==='down'?'▼ ':'- ';}
+function updateDateTime(){try{var now=new Date();var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];var dEl=document.getElementById('todayDate');if(dEl)dEl.innerText=days[now.getDay()]+' '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();var tEl=document.getElementById('updateTime');if(tEl){var h=now.getHours();var m=now.getMinutes();var ampm=h>=12?'م':'ص';var h12=h%12||12;var mm=m<10?'0'+m:m;tEl.innerText=h12+':'+mm+' '+ampm;}}catch(e){}}
+function recalcChange(k,oldAvg,newAvg,oldStr){
+  var diff=newAvg-oldAvg; var d=data[k];
+  if(Math.abs(diff)<0.001){d.cls='flat';d.change='ثابت';}
+  else{
+    var pct=(diff/oldAvg*100);
+    var sign=diff>0?'+':'';
+    d.cls=diff>0?'up':'down';
+    var diffShow = Number.isInteger(diff) ? fmt(Math.abs(diff)) : Math.abs(diff).toFixed(2);
+    var diffStr = diff<0?'-'+diffShow:sign+diffShow;
+    var pctStr=sign+pct.toFixed(2)+'%';
+    d.change=diffStr+' جنيه ('+pctStr+')';
+  }
+  d.yesterday='امبارح كان: '+(oldStr||fmt(oldAvg))+' '+d.unit;
+}
+function renderCards(){
+  var grid=document.getElementById('cardsGrid');
+  if(!grid) return;
+  grid.innerHTML=Object.keys(data).map(function(k){
+    var d=data[k];
+    var icon=ICONS[k]||DEFAULT_ICON;
+    return '<div class="card" data-key="'+k+'" data-name="'+(d.search||d.title)+'" onclick="openItem(\''+k+'\')"><div class="card-top">'+icon+'<span class="badge '+d.cls+'" id="badge_'+k+'">'+(d.cls==='up'?'▲':d.cls==='down'?'▼':'-')+'</span></div><h3>'+d.title+'</h3><div class="price '+d.cls+'" id="card_'+k+'">'+priceText(k)+'</div><div class="change '+d.cls+'" id="change_'+k+'">'+changeIcon(d.change)+d.change+'</div></div>';
+  }).join('');
+  restoreOrder();
+}
+function updateCards(){renderCards();}
+function doSearch(q){q=q.trim();document.querySelectorAll('.card').forEach(function(card){var name=card.getAttribute('data-name')||'';card.style.display=(!q||name.includes(q))?'':'none';});}
+function hideAll(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('active');document.getElementById('admin').classList.remove('active');}
+function openItem(k){if(window._justDragged){window._justDragged=false;return;}var d=data[k];window._curK=k;window._cur=d;hideAll();document.getElementById('detail').classList.add('active');document.getElementById('msg').style.display='none';document.getElementById('dTitle').innerText=d.title+' اليوم';var p=document.getElementById('dPrice');p.innerText=priceText(k);p.className='p '+d.cls;document.getElementById('dChange').innerHTML='<b class="'+d.cls+'">'+changeIcon(d.change)+d.change+'</b>';document.getElementById('dYesterday').innerText=d.yesterday;document.getElementById('dTable').innerHTML='<tr><th>الصنف</th><th>السعر</th><th>التغير</th></tr>'+d.rows.map(function(r){var cl=changeCls(r.c);return '<tr><td>'+r.n+'</td><td><b class="'+cl+'">'+changeIcon(r.c)+rowText(r,k)+'</b></td><td><b class="'+cl+'">'+changeIcon(r.c)+r.c+'</b></td></tr>'}).join('');window.scrollTo(0,0);}
+function goHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('detail').classList.remove('active');document.getElementById('admin').classList.remove('active');}
+function openAdmin(){hideAll();document.getElementById('admin').classList.add('active');window.scrollTo(0,0);}
+function login(){if(document.getElementById('pass').value===ADMIN_PASS){document.getElementById('loginBox').style.display='none';document.getElementById('panel').style.display='block';renderAdmin();fetchAutoPrices();}else{alert('كلمة السر غلط');}}
+function fetchAutoPrices(){document.getElementById('autoStatus').innerText='جاري تحديث الدهب والدولار أوتوماتيك...';fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json();}).then(function(j){if(j&&j.rates&&j.rates.EGP){var usd=j.rates.EGP;var el=document.getElementById('main_dollar');if(el)el.value=usd.toFixed(2);var dEl=document.getElementById('row_dollar_0');if(dEl)dEl.value=usd.toFixed(2);document.getElementById('autoStatus').innerText='تم تحديث الدولار أوتوماتيك.';}}).catch(function(){});fetch('https://data-asg.goldprice.org/dbXRates/USD').then(function(r){return r.json();}).then(function(j){try{var ounce=j.items[0].currUSD;fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json();}).then(function(e){var usdEgp=e.rates.EGP;var gram24=ounce/31.1035*usdEgp;var g21=gram24*21/24;var g18=gram24*18/24;var m=document.getElementById('main_gold');if(m)m.value=Math.round(g21);var a=document.getElementById('row_gold_0');if(a)a.value=Math.round(gram24);var b=document.getElementById('row_gold_1');if(b)b.value=Math.round(g21);var c=document.getElementById('row_gold_2');if(c)c.value=Math.round(g18);var d2=document.getElementById('row_gold_3');if(d2)d2.value=Math.round(g21*8);});}catch(e){}}).catch(function(){});}
+function addNewRow(k){
+  var nameEl=document.getElementById('newRowName_'+k);
+  var priceEl=document.getElementById('newRowPrice_'+k);
+  var nm=nameEl.value.trim(); var prStr=priceEl.value.trim();
+  if(!nm){alert('اكتب اسم الصنف الأول'); return;}
+  var pr=parseRange(prStr||'0');
+  data[k].rows.push({n:nm,p:pr?pr.avg:0,ps:pr?pr.text:'0',c:'0'});
+  data[k].search=(data[k].search||'')+' '+nm;
+  renderAdmin();
+  alert('تمت إضافة '+nm);
+}
+function addNewCard(){
+  var title=document.getElementById('newCardTitle').value.trim();
+  var unit=document.getElementById('newCardUnit').value;
+  var priceStr=document.getElementById('newCardPrice').value.trim();
+  var rowName=document.getElementById('newCardRowName').value.trim();
+  var rowPrice=document.getElementById('newCardRowPrice').value.trim();
+  if(!title){alert('اكتب اسم الكارت'); return;}
+  if(!priceStr){alert('اكتب السعر الرئيسي'); return;}
+  var pr=parseRange(priceStr);
+  if(!pr){alert('السعر مش مظبوط'); return;}
+  var key='custom_'+Date.now();
+  var rows=[];
+  if(rowName){
+    var rp=parseRange(rowPrice||priceStr);
+    rows.push({n:rowName,p:rp?rp.avg:pr.avg,ps:rp?rp.text:pr.text,c:'0'});
+  }
+  data[key]={title:title,priceNum:pr.avg,priceStr:pr.text,unit:unit,cls:'flat',change:'ثابت',yesterday:'',auto:false,search:title+' '+(rowName||''),rows:rows};
+  document.getElementById('newCardTitle').value='';
+  document.getElementById('newCardPrice').value='';
+  document.getElementById('newCardRowName').value='';
+  document.getElementById('newCardRowPrice').value='';
+  renderAdmin(); renderCards();
+  alert('تمت إضافة كارت '+title+' - دوس حفظ كل الأسعار عشان يتحفظ للكل');
+}
+function deleteRow(k,i){
+  if(!confirm('تمسح '+data[k].rows[i].n+' ؟')) return;
+  data[k].rows.splice(i,1);
+  renderAdmin();
+}
+function deleteCard(k){
+  if(data[k].auto){alert('مينفعش تمسح الدهب والدولار'); return;}
+  if(!confirm('تمسح كارت '+data[k].title+' كله ؟')) return;
+  delete data[k];
+  renderAdmin(); renderCards();
+}
+function renderAdmin(){
+  document.getElementById('fields').innerHTML=Object.keys(data).map(function(k){
+    var d=data[k];
+    var tag=d.auto?'<span class="auto-tag">أوتوماتيك</span>':'<span class="auto-tag" style="background:#eee;color:#666">يدوي</span>';
+    var delBtn=d.auto?'':'<button class="btn-del" onclick="deleteCard(\''+k+'\')">حذف الكارت</button>';
+    var mainVal=d.auto?(d.priceStr||d.priceNum):'';
+    var mainPh=d.auto?'':'سعر امبارح: '+(d.priceStr||d.priceNum)+' - اكتب 25 أو 22-25';
+    var main='<div class="admin-item"><label>السعر الرئيسي - '+d.title+' '+tag+'</label><input type="text" inputmode="decimal" id="main_'+k+'" value="'+mainVal+'" placeholder="'+mainPh+'"></div>';
+    var rows=d.rows.map(function(r,i){
+      var v=d.auto?(r.ps||r.p):'';
+      var ph=d.auto?'':'سعر امبارح: '+(r.ps||r.p)+' - اكتب 25 أو 22-25';
+      var delX=d.auto?'':'<button type="button" class="btn-del-x" onclick="deleteRow(\''+k+'\','+i+')" title="حذف">×</button>';
+      return '<div class="admin-item"><div class="row-flex"><div style="flex:1"><label>'+r.n+'</label><input type="text" inputmode="decimal" id="row_'+k+'_'+i+'" value="'+v+'" placeholder="'+ph+'"></div>'+delX+'</div></div>';
+    }).join('');
+    var addRowHtml='<div style="border:1px dashed #ccc;border-radius:10px;padding:10px;margin-top:8px"><label>+ إضافة صنف جديد في '+d.title+'</label><div class="row-flex"><input type="text" id="newRowName_'+k+'" placeholder="اسم الصنف - مثال: مانجا"><input type="text" id="newRowPrice_'+k+'" placeholder="السعر - 40 أو 40-50"></div><button class="btn-add-row" onclick="addNewRow(\''+k+'\')">+ إضافة الصنف</button></div>';
+    return '<div class="admin-cat"><div style="display:flex;justify-content:space-between;align-items:center"><h3>'+d.title+' '+tag+'</h3>'+delBtn+'</div>'+main+rows+addRowHtml+'</div>';
+  }).join('');
+}
+function savePrices(){
+  var main={};var rows={};var meta={};
+  Object.keys(data).forEach(function(k){
+    var oldMainAvg=data[k].priceNum;var oldMainStr=data[k].priceStr||fmt(oldMainAvg);
+    var mv=document.getElementById('main_'+k);
+    if(mv){
+      var mvVal=mv.value.trim();
+      if(mvVal!=='' ){var pr=parseRange(mvVal);if(pr){if(pr.avg!==oldMainAvg){recalcChange(k,oldMainAvg,pr.avg,oldMainStr);}data[k].priceNum=pr.avg; data[k].priceStr=pr.text;}}
+    }
+    main[k]=data[k].priceStr||String(data[k].priceNum);
+    rows[k]=[];
+    data[k].rows.forEach(function(r,i){
+      var oldRowAvg=r.p;var oldRowStr=r.ps||fmt(oldRowAvg);
+      var rvEl=document.getElementById('row_'+k+'_'+i);
+      if(rvEl){
+        var rv=rvEl.value.trim();
+        if(rv!=='' ){var pr2=parseRange(rv);if(pr2){if(pr2.avg!==oldRowAvg){var diff=pr2.avg-oldRowAvg; r.c=diff===0?'0':(diff>0?'+':'-')+ (Number.isInteger(diff)?fmt(Math.abs(diff)):Math.abs(diff).toFixed(2));}r.p=pr2.avg; r.ps=pr2.text;}}
+      }
+      rows[k].push(r.ps||String(r.p));
+    });
+    meta[k]={title:data[k].title,unit:data[k].unit,search:data[k].search||data[k].title,rowNames:data[k].rows.map(function(r){return r.n;})};
+  });
+  var payload={main:main,rows:rows,meta:meta,updatedAt:new Date().toISOString()};
+  localStorage.setItem('allPrices',JSON.stringify({main:main,rows:rows,meta:meta}));
+  document.getElementById('saveStatus').innerText='جاري الحفظ في Firebase...';
+  fetch(FIREBASE_URL,{method:'PUT',body:JSON.stringify(payload)}).then(function(r){return r.json();}).then(function(){document.getElementById('saveStatus').innerText='تم الحفظ في Firebase، كل الناس هتشوف السعر الجديد.';updateDateTime();updateCards();alert('تم حفظ الأسعار في Firebase!');goHome();}).catch(function(){document.getElementById('saveStatus').innerText='اتحفظ على موبايلك بس، Firebase مش شغال. اتأكد من Rules.';updateDateTime();updateCards();alert('اتحفظ على موبايلك بس، اتأكد إن Rules في Firebase مفتوحة.');goHome();});
+}
+function showMsg(){document.getElementById('msg').style.display='block';}
+function downloadApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}else{alert('عشان تثبت التطبيق:\n- في الاندرويد: دوس على الـ 3 نقط في المتصفح واختار Add to Home Screen\n- في الايفون: دوس على زر المشاركة واختار Add to Home Screen');}}
+function shareWhats(){var d=window._cur;var txt='سعر اليوم - مصر\n'+d.title+': '+priceText(window._curK)+' ('+d.change+')\n\nتابع الأسعار اليوم:\n'+SITE_LINK;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}
+function loadFromFirebase(){fetch(FIREBASE_URL).then(function(r){return r.json();}).then(function(j){if(!j||!j.main)return;if(j.meta){Object.keys(j.meta).forEach(function(k){if(!data[k]){data[k]={title:j.meta[k].title,priceNum:0,priceStr:'0',unit:j.meta[k].unit,cls:'flat',change:'ثابت',yesterday:'',auto:false,search:j.meta[k].search||j.meta[k].title,rows:[]};}else{data[k].title=j.meta[k].title; data[k].unit=j.meta[k].unit; data[k].search=j.meta[k].search||data[k].title;}if(j.meta[k].rowNames){data[k].rows=j.meta[k].rowNames.map(function(nm,idx){var old=data[k].rows[idx]||{p:0,ps:'0',c:'0'}; return {n:nm,p:old.p,ps:old.ps,c:old.c};});}});}Object.keys(data).forEach(function(k){if(j.main[k]!==undefined){var r=parseRange(j.main[k]); if(r){data[k].priceNum=r.avg; data[k].priceStr=r.text;}}if(j.rows&&j.rows[k]){data[k].rows.forEach(function(r,i){if(j.rows[k][i]!==undefined){var pr=parseRange(j.rows[k][i]); if(pr){r.p=pr.avg; r.ps=pr.text;}}});}});renderCards();}).catch(function(){});}
+var dragEl=null;
+function saveOrder(){var order=[];document.querySelectorAll('.card').forEach(function(c){order.push(c.getAttribute('data-key'));});localStorage.setItem('cardOrder',JSON.stringify(order));}
+function restoreOrder(){try{var o=JSON.parse(localStorage.getItem('cardOrder')||'[]');if(!o.length)return;var grid=document.getElementById('cardsGrid');o.forEach(function(k){var el=grid.querySelector('[data-key="'+k+'"]');if(el)grid.appendChild(el);});}catch(e){}}
+function setupDrag(){
+var grid=document.getElementById('cardsGrid');
+document.querySelectorAll('.card').forEach(function(card){
+var timer=null, isDragging=false, moved=false;
+function startTimer(){clearTimeout(timer);timer=setTimeout(function(){isDragging=true;dragEl=card;card.classList.add('dragging');card.style.touchAction='none';if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}},300);}
+function cancelTimer(){clearTimeout(timer);timer=null;}
+card.addEventListener('touchstart',function(){moved=false;startTimer();},{passive:true});
+card.addEventListener('touchmove',function(e){if(!isDragging){if(moved)cancelTimer();return;}e.preventDefault();var t=e.touches[0];moved=true;var target=document.elementFromPoint(t.clientX,t.clientY);var tc=target?target.closest('.card'):null;if(tc && tc!==dragEl){var all=[].slice.call(grid.children);var a=all.indexOf(dragEl),b=all.indexOf(tc);if(a<b)grid.insertBefore(dragEl,tc.nextSibling);else grid.insertBefore(dragEl,tc);}},{passive:false});
+function endDrag(){cancelTimer();if(isDragging){card.classList.remove('dragging');card.style.touchAction='';saveOrder();window._justDragged=true;setTimeout(function(){window._justDragged=false;},300);}dragEl=null;isDragging=false;moved=false;}
+card.addEventListener('touchend',endDrag);card.addEventListener('touchcancel',endDrag);
+card.addEventListener('mousedown',function(){moved=false;startTimer();});
+card.addEventListener('mousemove',function(e){if(!isDragging)return;var target=document.elementFromPoint(e.clientX,e.clientY);var tc=target?target.closest('.card'):null;if(tc && tc!==dragEl){var all=[].slice.call(grid.children);var a=all.indexOf(dragEl),b=all.indexOf(tc);if(a<b)grid.insertBefore(dragEl,tc.nextSibling);else grid.insertBefore(dragEl,tc);}});
+card.addEventListener('mouseup',endDrag);card.addEventListener('mouseleave',function(){if(!isDragging)cancelTimer();});
+});
+}
+var logoTaps=0, logoTimer=null;
+var logoEl=document.getElementById('logoSecret');
+if(logoEl){logoEl.addEventListener('click',function(){logoTaps++;if(logoTimer)clearTimeout(logoTimer);logoTimer=setTimeout(function(){logoTaps=0;},2000);if(logoTaps>=5){logoTaps=0;openAdmin();}});}
+renderCards();setupDrag();updateDateTime();updateCards();loadFromFirebase();
+if(window.location.search.indexOf('admin=1')!==-1){openAdmin();}
+</script>
+</body>
+</html>
