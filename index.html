@@ -167,7 +167,7 @@ if(savedAll.rows){Object.keys(data).forEach(function(k){if(savedAll.rows[k]){dat
 function priceText(k){var d=data[k]; return (d.priceStr||fmt(d.priceNum))+' '+d.unit;}
 function rowText(r,k){return (r.ps||fmt(r.p))+' '+data[k].unit;}
 function changeCls(c){if(!c||c==='0'||c==='ثابت')return 'flat';if(String(c).trim().startsWith('-'))return 'down';return 'up';}
-function changeIcon(c){var cl=changeCls(c);return cl==='up'?'▲ ':cl==='down'?'▼ ':'- ';}
+function changeIcon(c){var cl=changeCls(c);return cl==='up'?'▲ ':cl==='down'?'▼ ':' ';}
 function updateDateTime(){try{var now=new Date();var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];var dEl=document.getElementById('todayDate');if(dEl)dEl.innerText=days[now.getDay()]+' '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();var tEl=document.getElementById('updateTime');if(tEl){var h=now.getHours();var m=now.getMinutes();var ampm=h>=12?'م':'ص';var h12=h%12||12;var mm=m<10?'0'+m:m;tEl.innerText=h12+':'+mm+' '+ampm;}}catch(e){}}
 function recalcChange(k,oldAvg,newAvg,oldStr){
   var diff=newAvg-oldAvg; var d=data[k];
